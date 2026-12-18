@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя идея · Мама, чем занять?</title><link rel="stylesheet" href="style.css">
+<style>main,header{max-width:600px}h1{font-size:32px}label{display:block;margin:15px 0 6px}textarea{font:inherit;color:inherit;width:100%;padding:14px;border:1px solid #78978a;border-radius:14px;margin:10px 0;resize:vertical}#info,small{display:block;font-size:15px;margin:9px 0}#info{color:var(--green)}.outline{padding:9px 14px}#copy{width:100%;margin-top:10px}.primary[disabled],.outline[disabled]{opacity:.6;cursor:default}</style></head>
+<body><header><img src="img/logo.png" width="164" alt="Мама, чем занять?"><a href="index.html">К играм</a></header>
+<main class="sheet"><div class="content"><h1>Моя идея</h1>
+<label for="idea">Во что вы играете дома? Можно надиктовать через микрофон на клавиатуре.</label>
+<textarea id="idea" rows="5" maxlength="1200" placeholder="Я прячу игрушку за спиной, а ребёнок угадывает, в какой она руке. Потом меняемся."></textarea>
+<small>Без имён и фотографий детей. Текст остаётся в этом браузере, пока вы сами им не поделитесь.</small>
+<button class="primary" id="send">Поделиться идеей</button>
+<button class="outline" id="copy">Скопировать текст</button>
+<p id="info" role="status"></p></div></main>
+<script>
+const field=document.querySelector('#idea'),send=document.querySelector('#send'),copy=document.querySelector('#copy'),info=document.querySelector('#info');
+const key='mama.note.1';
+try{
+ const prev=localStorage.getItem(key);
+ if(prev!==null)field.value=prev;
+ else{const old=JSON.parse(localStorage.getItem('family.idea.1')||'{}');field.value=['title','items','line','steps'].map(k=>old[k]).filter(Boolean).join('\n')}
+}catch{}
+function sync(){
+ send.disabled=copy.disabled=!field.value.trim();
+ try{localStorage.setItem(key,field.value);info.textContent=field.value?'Черновик сохранён на этом устройстве.':''}catch{info.textContent='Браузер не сохраняет черновик. Скопируйте идею.'}
+}
+field.oninput=sync;sync();
+copy.onclick=async()=>{
+ try{await navigator.clipboard.writeText(field.value.trim());info.textContent='Скопировано. Вставьте текст в сообщение.'}
+ catch{field.focus();field.select();info.textContent='Выделили текст. Выберите «Копировать».'}
+};
+send.hidden=!navigator.share;
+send.onclick=async()=>{
+ try{await navigator.share({text:field.value.trim()})}catch(e){if(e.name!=='AbortError')info.textContent='Поделиться не получилось. Скопируйте текст.'}
+};
+</script></body></html>

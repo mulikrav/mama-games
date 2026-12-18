@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подставка с мышонком</title><link rel="stylesheet" href="../style.css">
+<style>
+header,main{max-width:720px}body{padding-bottom:40px}section{background:var(--white);border-radius:24px;overflow:hidden}
+img,canvas{display:block;width:100%;aspect-ratio:4/3}header img{width:150px;aspect-ratio:auto}
+#stage{width:100%;position:relative;background:linear-gradient(#e5dbcc,#fff0d4)}
+canvas{cursor:grab;touch-action:pan-y}#stage:has(canvas:not([hidden])):before{content:"";position:absolute;top:73%;height:13%;left:9%;width:82%;background:radial-gradient(ellipse,#62482736,transparent 68%);pointer-events:none}
+.filters{justify-content:center;padding:14px 6px 0}.copy{padding:4px 22px 20px}h1{font-size:29px}.copy p{font-size:17px;margin:9px 0}#tips{font-weight:700;color:var(--green)}#slide{width:100%;accent-color:#165b44;min-height:34px}
+</style></head><body>
+<header><img src="../img/logo.png" alt="Мама, чем занять?"><a href="../index.html">К играм</a></header>
+<main><section>
+<div id="stage"><img id="photo" src="detail.webp" alt="Мышонок в полосатом свитере держит сердце"><canvas id="obj" width="1200" height="900" hidden aria-label="Модель мышонка на подставке"></canvas></div>
+<div class="filters"><button aria-pressed="true" id="detail">Мышонок</button><button id="set" aria-pressed="false">С карточкой</button><button id="turn" aria-pressed="false">Повернуть</button></div>
+<div class="copy"><div id="tips" hidden>Проведите пальцем по фигурке<input id="slide" type="range" min="-180" max="180" value="12" aria-label="Повернуть подставку"></div>
+<h1>Мышонок с сердечком</h1>
+<p>Поставьте карточку перед собой, чтобы играть без телефона.</p>
+<p class="meta">Это 3D-модель. Пробная печать ещё впереди.</p>
+<a class="link" href="../Mama_Cards.pdf">Скачать карточки для печати</a></div></section>
+</main><script src="view.js"></script></body></html>
