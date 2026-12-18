@@ -239,6 +239,22 @@ function stopAllMomVideos(exceptCard = null) {
   });
 }
 
+function applyVideoProtection(vid) {
+  vid.playsInline = true;
+  vid.controls = true;
+  vid.setAttribute('controlsList', 'nodownload noplaybackrate');
+  vid.setAttribute('disablePictureInPicture', '');
+  vid.setAttribute('disableRemotePlayback', '');
+  vid.disablePictureInPicture = true;
+  vid.disableRemotePlayback = true;
+  vid.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+// Prevent right-click "Save video as..." on any video element
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('video')) e.preventDefault();
+});
+
 function toggleInlineMomVideo(card, momId) {
   const media = card.querySelector('.mom-media');
   const img = card.querySelector('.mom-photo');
@@ -258,8 +274,7 @@ function toggleInlineMomVideo(card, momId) {
   vid.className = 'mom-video';
   vid.poster = 'family/' + safeImgName(momId) + '.webp';
   vid.src = 'family/' + safeImgName(momId) + '.mp4?v=4';
-  vid.playsInline = true;
-  vid.controls = true;
+  applyVideoProtection(vid);
   vid.preload = 'auto';
 
   let finished = false;
@@ -438,8 +453,7 @@ function toggleModalMomVideo(momId, btn) {
   vid.className = 'modal-video';
   vid.poster = 'family/' + safeImgName(momId) + '.webp';
   vid.src = 'family/' + safeImgName(momId) + '.mp4?v=4';
-  vid.playsInline = true;
-  vid.controls = true;
+  applyVideoProtection(vid);
   vid.preload = 'auto';
   vid.addEventListener('ended', stopModalVid);
   vid.addEventListener('timeupdate', () => {

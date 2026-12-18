@@ -2,6 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мама, чем занять? — Игры без экрана для детей 4–5 лет</title>
 <meta name="description" content="Выберите игру с мышонком на 5–10 минут. Играйте вместе дома, в дороге и перед сном. Без подготовки и принтера.">
+<meta name="copyright" content="© 2026 Мама, чем занять? Все права защищены.">
 <meta name="theme-color" content="#fffaf0"><meta property="og:title" content="Мама, чем занять?"><meta property="og:description" content="Пять игр с мышонком для детей 4–5 лет"><meta property="og:image" content="img/mouse.webp"><link rel="icon" href="img/mark.svg"><link rel="stylesheet" href="style.css">
 <script src="data.js" defer></script><script src="family/series.js" defer></script><script src="stand3d.js" defer></script><script src="app.js" defer></script></head><body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -85,7 +86,7 @@
 <div class="frame frame-3d" id="standFrame">
   <canvas id="stand-3d" width="960" height="720" aria-label="Интерактивная 3D-модель подставки с мышонком и карточкой игры"></canvas>
   <img src="stand/set.webp" width="1440" height="1080" alt="Модель подставки с мышонком и карточкой игры" loading="lazy" id="stand-img" hidden>
-  <video id="orbit" preload="none" poster="stand/plain.webp" width="800" height="600" src="stand/turn.mp4" muted loop playsinline controls hidden aria-label="Обзор модели подставки на 360 градусов"></video>
+  <video id="orbit" preload="none" poster="stand/plain.webp" width="800" height="600" src="stand/turn.mp4" muted loop playsinline controls controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback hidden aria-label="Обзор модели подставки на 360 градусов"></video>
   <div class="hud-3d" id="hud3d">
     <span class="hud-hint">Потяните, чтобы покрутить 3D</span>
     <div class="hud-btns">
@@ -127,6 +128,6 @@
 <details><summary>Как напечатать подставку?</summary><p>Для взрослого. Размер модели 160 × 60 × 61,45 мм. Это цифровая 3D-модель из Blender. Пробную печать пока не проводили.</p><p>Сначала напечатайте небольшой образец паза и проверьте посадку одной карточки. Откройте 3MF как геометрию в миллиметрах, выберите профиль вашего принтера и проверьте поддержки под ушами и мордочкой.</p>
 <div class="files"><a href="stand/slot-test.stl" download>Пробный паз · STL</a><a href="stand/Mouse.3mf" download>Подставка · 3MF</a></div></details>
 </div></section></main>
-<footer class="wrap"><a class="brand" href="./"><img src="img/mark.svg" alt="" width="46" height="43">Мама, чем занять?</a><div id="social"></div><div class="row" style="gap:18px"><a href="author.html">Предложить игру</a><a href="#games">К играм</a></div></footer>
+<footer class="wrap"><a class="brand" href="./"><img src="img/mark.svg" alt="" width="46" height="43">Мама, чем занять?</a><div id="social"></div><div class="row" style="gap:18px"><a href="author.html">Предложить игру</a><a href="#games">К играм</a></div><p class="copyright">© 2026 «Мама, чем занять?». Все права защищены. Копирование текстов, иллюстраций, видеороликов, 3D-моделей и кода без разрешения правообладателя запрещено.</p></footer>
 <dialog id="game" aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
 <div id="notice" role="status" hidden></div></body></html>
